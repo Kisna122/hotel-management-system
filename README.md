@@ -1,2 +1,43 @@
-# hotel-management-system
-A responsive hotel booking simulation featuring room selection, guest registration, booking management and a customer dashboard using HTML, CSS and JavaScript.
+# 🏨 The Royal Meridian | Hotel Management System
+
+A responsive hotel room reservation frontend built using HTML, CSS, JavaScript and Tailwind CSS. This educational demo simulates a guest booking workflow; it is not a real hotel service.
+
+## Features
+
+- Guest registration, login and logout using browser-local data
+- Six sample room categories with amenities, capacity and nightly rates
+- Check-in/check-out date validation and guest-capacity filtering
+- Booking summary, automatic night count and total price calculation (USD)
+- Simulated booking confirmation, history and booking details
+- Cancellation confirmation with a 24-hour cutoff
+- Guest profile and booking statistics
+
+## Run locally
+
+Once all source files are present:
+
+```bash
+python -m http.server 8000
+```
+
+Open http://localhost:8000 from the project directory, or use VS Code Live Server. Internet access is needed for Tailwind CDN and remote room images. Register using invented guest details and a throwaway password, then choose a room, dates and guest count to make a demo booking.
+
+## Project structure
+
+```text
+index.html   # Layout and modals
+style.css    # Custom animations and hover effects
+script.js    # Room, account and booking logic (upload pending)
+```
+
+## Limitations
+
+This project uses localStorage, not a backend or database. Passwords are stored in plaintext and browser-local sessions are not secure. There is no real payment, refund, shared room inventory, or staff/admin management. Room availability is illustrative rather than checked against existing bookings. Payment fields are disabled to avoid collecting card details. Do not enter real personal information or credentials. Remote images are sourced from Unsplash URLs in the original code; their individual provenance has not been verified.
+
+## Review changes
+
+The reviewed local version removes an unnecessary Cloudflare challenge script, adds direct booking validation, enforces the cancellation cutoff and confirmation, excludes cancelled reservations from spending totals, disables demo payment inputs, and escapes user-provided profile values in HTML. Original room catalog and UI preserved apart from these small corrections. JavaScript syntax checked; ten isolated logic checks passed with a mocked DOM and localStorage. Full browser rendering and visual testing remain pending.
+
+## Upload status
+
+The HTML and CSS are uploaded. The reviewed JavaScript file still needs to be uploaded before the application can run.
