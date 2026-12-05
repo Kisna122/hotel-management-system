@@ -14,7 +14,7 @@ A responsive hotel room reservation frontend built using HTML, CSS, JavaScript a
 
 ## Run locally
 
-Once all source files are present:
+From the project directory:
 
 ```bash
 python -m http.server 8000
@@ -27,7 +27,7 @@ Open http://localhost:8000 from the project directory, or use VS Code Live Serve
 ```text
 index.html   # Layout and modals
 style.css    # Custom animations and hover effects
-script.js    # Room, account and booking logic (upload pending)
+script.js    # Room, account and booking logic
 ```
 
 ## Limitations
@@ -40,4 +40,4 @@ The reviewed local version removes an unnecessary Cloudflare challenge script, a
 
 ## Upload status
 
-The HTML and CSS are uploaded. The reviewed JavaScript file still needs to be uploaded before the application can run.
+All source files are uploaded and the reviewed JavaScript matches the prepared local version. Interactive browser testing remains pending.
