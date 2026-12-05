@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Royal Meridian - Hotel Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">🏨</span>
+                    </div>
+                    <h1 class="text-2xl font-bold text-blue-600">The Royal Meridian</h1>
+                </div>
+                <div id="nav-buttons" class="flex space-x-3">
+                    <button onclick="showLogin()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors">Login</button>
+                    <button onclick="showRegister()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg transition-colors">Register</button>
+                </div>
+                <div id="user-menu" class="hidden flex items-center space-x-4">
+                    <span id="welcome-text" class="text-gray-700 font-semibold"></span>
+                    <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Welcome Section -->
+        <div id="welcome-section" class="text-center mb-8 fade-in">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden rounded-xl mb-8 shadow-lg">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                     alt="Luxury hotel exterior" 
+                     class="w-full h-96 object-cover"
+                     onerror="this.src=''; this.alt='Hotel image failed to load'; this.style.display='none';">
+                <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <h2 class="text-4xl font-bold mb-4">Welcome to The Royal Meridian</h2>
+                        <p class="text-xl mb-6">Experience luxury and comfort in the heart of the city</p>
+                        <div class="space-x-4">
+                            <button onclick="showRegister()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition-colors">
+                                Get Started
+                            </button>
+                            <button onclick="showLogin()" class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-6 py-3 rounded-lg transition-colors border border-white">
+                                Sign In
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md hover-lift">
+                    <div class="text-4xl mb-4">🏨</div>
+                    <h3 class="text-xl font-bold mb-2">Luxury Rooms</h3>
+                    <p class="text-gray-600">Premium accommodations with modern amenities</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover-lift">
+                    <div class="text-4xl mb-4">🍽️</div>
+                    <h3 class="text-xl font-bold mb-2">Fine Dining</h3>
+                    <p class="text-gray-600">World-class cuisine and exceptional service</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover-lift">
+                    <div class="text-4xl mb-4">🏊‍♂️</div>
+                    <h3 class="text-xl font-bold mb-2">Premium Facilities</h3>
+                    <p class="text-gray-600">Pool, spa, gym, and business center</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Form -->
+        <div id="login-form" class="hidden max-w-md mx-auto bg-white p-8 rounded-lg shadow-lg">
+            <div class="text-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800 mb-2">Welcome Back</h3>
+                <p class="text-gray-600">Sign in to your account</p>
+            </div>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Email Address</label>
+                    <input type="email" id="login-email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                    <input type="password" id="login-password" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors">
+                    Sign In
+                </button>
+            </form>
+            <p class="text-center mt-4 text-gray-600">Don't have an account? <button onclick="showRegister()" class="text-blue-600 hover:text-blue-800 font-semibold">Create one here</button></p>
+        </div>
+
+        <!-- Register Form -->
+        <div id="register-form" class="hidden max-w-md mx-auto bg-white p-8 rounded-lg shadow-lg">
+            <div class="text-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800 mb-2">Create Account</h3>
+                <p class="text-gray-600">Join our hotel family</p>
+            </div>
+            <form onsubmit="handleRegister(event)" class="space-y-4">
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Full Name</label>
+                    <input type="text" id="register-name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Email Address</label>
+                    <input type="email" id="register-email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Phone Number</label>
+                    <input type="tel" id="register-phone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                    <input type="password" id="register-password" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                </div>
+                <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition-colors">
+                    Create Account
+                </button>
+            </form>
+            <p class="text-center mt-4 text-gray-600">Already have an account? <button onclick="showLogin()" class="text-blue-600 hover:text-blue-800 font-semibold">Sign in here</button></p>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="hidden fade-in">
+            <!-- Dashboard Navigation -->
+            <div class="bg-white rounded-lg shadow-md mb-6">
+                <div class="flex justify-center space-x-1 p-4">
+                    <button onclick="showSection('rooms')" id="rooms-tab" class="px-6 py-3 rounded-lg font-semibold transition-colors bg-blue-600 text-white">
+                        Book Rooms
+                    </button>
+                    <button onclick="showSection('bookings')" id="bookings-tab" class="px-6 py-3 rounded-lg font-semibold transition-colors text-gray-600 hover:bg-gray-100">
+                        My Bookings
+                    </button>
+                    <button onclick="showSection('profile')" id="profile-tab" class="px-6 py-3 rounded-lg font-semibold transition-colors text-gray-600 hover:bg-gray-100">
+                        Profile
+                    </button>
+                </div>
+            </div>
+
+            <!-- Rooms Section -->
+            <div id="rooms-section" class="dashboard-section">
+                <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <h3 class="text-xl font-bold mb-4">Find Your Perfect Room</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Check-in Date</label>
+                            <input type="date" id="checkin-date" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Check-out Date</label>
+                            <input type="date" id="checkout-date" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Guests</label>
+                            <select id="guests-count" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="searchRooms()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">
+                                Search Rooms
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="rooms-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Rooms will be populated here -->
+                </div>
+            </div>
+
+            <!-- Bookings Section -->
+            <div id="bookings-section" class="dashboard-section hidden">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-2xl font-bold mb-6">My Bookings</h3>
+                    <div id="bookings-list">
+                        <!-- Bookings will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div id="profile-section" class="dashboard-section hidden">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-2xl font-bold mb-6">My Profile</h3>
+                    <div id="profile-info" class="space-y-4">
+                        <!-- Profile info will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-lg p-6 max-w-lg w-full mx-4">
+            <div class="text-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Confirm Your Booking</h3>
+                <p class="text-gray-600 mt-2">Review your booking details</p>
+            </div>
+            <div id="booking-details" class="mb-6">
+                <!-- Booking details will be populated here -->
+            </div>
+            <div class="mb-6">
+                <h4 class="text-lg font-semibold mb-4">Payment Information</h4>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Card Number</label>
+                        <input type="text" placeholder="Demo card only" disabled class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Expiry</label>
+                            <input type="text" placeholder="MM/YY" disabled class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-bold mb-2">CVV</label>
+                            <input type="text" placeholder="123" disabled class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                    <p class="text-sm text-yellow-800"><strong>Demo Notice:</strong> This is a demonstration system. No real payments are processed. Do not enter real card details.</p>
+                </div>
+            </div>
+            <div class="flex space-x-4">
+                <button onclick="closeBookingModal()" class="flex-1 bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Cancel</button>
+                <button onclick="confirmBooking()" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Details Modal -->
+    <div id="booking-details-modal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50">
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl p-10 max-w-2xl w-full mx-4 scale-in border border-white/50 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <div class="text-4xl mb-2">📋</div>
+                    <h3 class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Booking Details</h3>
+                </div>
+                <button onclick="closeBookingDetailsModal()" class="text-gray-400 hover:text-gray-600 text-3xl transition-colors hover:scale-110 transform">&times;</button>
+            </div>
+            <div id="detailed-booking-info" class="space-y-4">
+                <!-- Detailed booking info will be populated here -->
+            </div>
+            <div class="flex space-x-4 mt-8">
+                <button onclick="closeBookingDetailsModal()" class="flex-1 bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Close</button>
+                <button id="cancel-booking-btn" onclick="" class="flex-1 bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Cancel Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cancellation Confirmation Modal -->
+    <div id="cancel-confirmation-modal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50">
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl p-10 max-w-md w-full mx-4 scale-in border border-white/50">
+            <div class="text-center mb-8">
+                <div class="text-7xl mb-6 bounce-in">⚠️</div>
+                <h3 class="text-3xl font-bold text-red-600 mb-4">Cancel Booking?</h3>
+                <p class="text-gray-600 text-lg">Are you sure you want to cancel this booking? This action cannot be undone.</p>
+            </div>
+            <div id="cancel-booking-summary" class="bg-gray-50 p-4 rounded-lg mb-6">
+                <!-- Cancellation summary will be populated here -->
+            </div>
+            <div class="flex space-x-4">
+                <button onclick="closeCancelModal()" class="flex-1 bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Keep Booking</button>
+                <button id="confirm-cancel-btn" onclick="" class="flex-1 bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Yes, Cancel</button>
+            </div>
+        </div>
+    </div>
+
+<script src="script.js"></script>
+</body>
+
+</html>
