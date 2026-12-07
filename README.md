@@ -2,6 +2,11 @@
 
 A responsive hotel room reservation frontend built using HTML, CSS, JavaScript and Tailwind CSS. This educational demo simulates a guest booking workflow; it is not a real hotel service.
 
+
+## Visual demonstration
+
+Recommended screenshots: room catalog, reservation summary, and booking history with fictional guest details. Actual application screenshots are not yet included.
+
 ## Features
 
 - Guest registration, login and logout using browser-local data
