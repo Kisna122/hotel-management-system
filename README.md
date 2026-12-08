@@ -3,9 +3,25 @@
 A responsive hotel room reservation frontend built using HTML, CSS, JavaScript and Tailwind CSS. This educational demo simulates a guest booking workflow; it is not a real hotel service.
 
 
-## Visual demonstration
+## Screenshots
 
-Recommended screenshots: room catalog, reservation summary, and booking history with fictional guest details. Actual application screenshots are not yet included.
+### Homepage
+
+![The Royal Meridian homepage](screenshots/homepage.webp)
+
+### Guest experience
+
+![Room catalog and search filters](screenshots/room-catalog.webp)
+
+| Registration | Booking summary |
+| --- | --- |
+| ![Account registration](screenshots/registration.webp) | ![Booking confirmation form](screenshots/booking-form.webp) |
+
+| Booking details | Guest profile and statistics |
+| --- | --- |
+| ![Confirmed reservation details](screenshots/booking-details.webp) | ![Guest profile with contact details masked](screenshots/guest-profile.webp) |
+
+All reservations and prices shown are demonstration data. No real payments are processed.
 
 ## Features
 
